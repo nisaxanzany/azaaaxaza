@@ -1,0 +1,614 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Wedding of Anisa & Marselino</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #fffaf7;
+  --pink: #f7dce3;
+  --rose: #c77b91;
+  --dark: #684653;
+  --gold: #b99a68;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'Poppins', sans-serif;
+}
+
+button, a {
+  font-family: inherit;
+}
+
+.cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background:
+    linear-gradient(#fff8f4d9, #f8e4e9ed),
+    radial-gradient(circle, #fff, #f6dce5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  transition: .8s;
+}
+
+.cover.hide {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.cover-box {
+  max-width: 520px;
+  width: 100%;
+  border: 1px solid #d9b6a4;
+  outline: 1px solid #d9b6a4;
+  outline-offset: 8px;
+  padding: 50px 25px;
+  background: #fffaf4c9;
+}
+
+.cover h4 {
+  letter-spacing: 5px;
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.cover h1 {
+  font: 48px 'Great Vibes';
+  color: var(--rose);
+  margin: 25px 0;
+}
+
+.cover p {
+  font-size: 12px;
+  margin: 12px 0;
+}
+
+.open-btn {
+  margin-top: 25px;
+  padding: 13px 25px;
+  background: var(--rose);
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.open-btn:hover {
+  background: var(--dark);
+  transform: translateY(-3px);
+}
+
+.hero {
+  min-height: 95vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px 20px;
+  background:
+    linear-gradient(#fff9f4b9, #f8e6e9db),
+    radial-gradient(circle at center, #fff, #f2d8e0);
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  letter-spacing: 5px;
+  color: var(--gold);
+  font-size: 11px;
+}
+
+.hero h1 {
+  font: 62px 'Great Vibes';
+  color: var(--rose);
+  margin: 25px 0;
+}
+
+.amp {
+  font: 36px 'Playfair Display';
+  color: var(--gold);
+}
+
+.hero .date {
+  margin-top: 30px;
+  letter-spacing: 4px;
+  font-size: 13px;
+}
+
+.ornament {
+  color: var(--gold);
+  font-size: 28px;
+  margin: 20px 0;
+}
+
+section {
+  padding: 85px 20px;
+  text-align: center;
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+}
+
+.section-label {
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.section-title {
+  font: 38px 'Great Vibes';
+  color: var(--rose);
+  margin-bottom: 20px;
+}
+
+.description {
+  font-size: 13px;
+  line-height: 2;
+  color: #806a70;
+  max-width: 650px;
+  margin: auto;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 35px auto;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  background: white;
+  border: 1px solid #efd9df;
+  padding: 20px 14px;
+  min-width: 90px;
+  border-radius: 12px;
+}
+
+.time-box strong {
+  display: block;
+  font: 30px 'Playfair Display';
+  color: var(--rose);
+}
+
+.time-box span {
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.pink-bg {
+  background: #f9e9ed;
+}
+
+.couple {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 35px;
+}
+
+.person {
+  padding: 30px 20px;
+  background: #fffaf8;
+  border: 1px solid #ecd7dc;
+  border-radius: 15px;
+}
+
+.person .symbol {
+  font-size: 35px;
+  color: var(--gold);
+  margin-bottom: 15px;
+}
+
+.person h3 {
+  font: 32px 'Great Vibes';
+  color: var(--rose);
+  margin-bottom: 12px;
+}
+
+.person p {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.event-card {
+  margin: 20px auto;
+  max-width: 500px;
+  padding: 30px;
+  background: white;
+  border: 1px solid #ecd7dc;
+  border-radius: 15px;
+}
+
+.event-card h3 {
+  font: 27px 'Playfair Display';
+  color: var(--rose);
+  margin-bottom: 15px;
+}
+
+.event-card p {
+  font-size: 13px;
+  line-height: 2;
+}
+
+.gold-line {
+  width: 60px;
+  height: 1px;
+  background: var(--gold);
+  margin: 20px auto;
+}
+
+.map-btn, .rsvp-btn {
+  display: inline-block;
+  background: var(--rose);
+  color: white;
+  text-decoration: none;
+  padding: 12px 22px;
+  border-radius: 30px;
+  font-size: 12px;
+  margin-top: 20px;
+  transition: .3s;
+}
+
+.map-btn:hover, .rsvp-btn:hover {
+  background: var(--dark);
+}
+
+.story {
+  background: #fff;
+  border: 1px solid #efd9df;
+  border-radius: 15px;
+  padding: 30px;
+  margin-top: 25px;
+  font-size: 13px;
+  line-height: 2.1;
+}
+
+.quote {
+  font: 24px/1.7 'Playfair Display';
+  color: var(--rose);
+  max-width: 650px;
+  margin: auto;
+}
+
+footer {
+  background: #f4e0e5;
+  padding: 55px 20px;
+  text-align: center;
+}
+
+footer h2 {
+  font: 45px 'Great Vibes';
+  color: var(--rose);
+  margin: 15px 0;
+}
+
+footer p {
+  font-size: 12px;
+  line-height: 2;
+}
+
+@media(max-width:600px) {
+  .hero h1 {
+    font-size: 47px;
+  }
+
+  .couple {
+    grid-template-columns: 1fr;
+  }
+
+  .time-box {
+    min-width: 70px;
+    padding: 15px 10px;
+  }
+
+  .time-box strong {
+    font-size: 24px;
+  }
+
+  .section-title {
+    font-size: 32px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPENING UNDANGAN -->
+<div class="cover" id="cover">
+  <div class="cover-box">
+    <h4>THE WEDDING INVITATION</h4>
+    <div class="ornament">✧ ♡ ✧</div>
+    <p>Dengan penuh kebahagiaan</p>
+    <h1>Anisa & Marselino</h1>
+    <p>Kepada Yth. Bapak/Ibu/Saudara/i</p>
+    <p>Tanpa mengurangi rasa hormat, kami mengundang Anda.</p>
+    <button class="open-btn" onclick="openInvitation()">
+      ♡ Buka Undangan
+    </button>
+  </div>
+</div>
+
+<!-- HALAMAN UTAMA -->
+<header class="hero" id="home">
+  <div class="hero-content">
+    <p class="eyebrow">THE WEDDING OF</p>
+    <div class="ornament">✧ ❀ ✧</div>
+
+    <h1>Anisa Xanzany</h1>
+    <div class="amp">&</div>
+    <h1>Marselino Ferdinand</h1>
+
+    <div class="ornament">♡</div>
+    <p class="date">SELASA, 09 MEI 2033</p>
+    <p style="font-size:12px;margin-top:20px">
+      Dua hati, satu perjalanan, dan cerita yang akan dimulai.
+    </p>
+  </div>
+</header>
+
+<!-- PEMBUKA -->
+<section>
+  <div class="container">
+    <p class="section-label">ASSALAMUALAIKUM WARAHMATULLAHI WABARAKATUH</p>
+    <h2 class="section-title">Dengan Memohon Rahmat</h2>
+
+    <p class="description">
+      Dengan memohon rahmat dan ridho Tuhan Yang Maha Esa,
+      kami bermaksud menyelenggarakan acara pernikahan.
+      Merupakan suatu kehormatan dan kebahagiaan bagi kami
+      apabila Bapak/Ibu/Saudara/i berkenan hadir untuk
+      memberikan doa restu.
+    </p>
+    <div class="ornament">❀</div>
+  </div>
+</section>
+
+<!-- MEMPELAI -->
+<section class="pink-bg">
+  <div class="container">
+    <p class="section-label">HAPPY EVER AFTER</p>
+    <h2 class="section-title">Kedua Mempelai</h2>
+
+    <div class="couple">
+      <div class="person">
+        <div class="symbol">♡</div>
+        <h3>Anisa Xanzany</h3>
+        <p>Putri dari keluarga</p>
+        <p><i>Nama orang tua dapat ditambahkan di sini</i></p>
+      </div>
+
+      <div class="person">
+        <div class="symbol">♡</div>
+        <h3>Marselino Ferdinand</h3>
+        <p>Putra dari keluarga</p>
+        <p><i>Nama orang tua dapat ditambahkan di sini</i></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section>
+  <div class="container">
+    <p class="section-label">SAVE THE DATE</p>
+    <h2 class="section-title">Menuju Hari Bahagia</h2>
+
+    <p class="description">
+      Dengan penuh rasa syukur, kami menantikan hari istimewa ini.
+    </p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>HARI</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>JAM</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>MENIT</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>DETIK</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DETAIL ACARA -->
+<section class="pink-bg">
+  <div class="container">
+    <p class="section-label">WEDDING CEREMONY</p>
+    <h2 class="section-title">Detail Acara</h2>
+
+    <div class="event-card">
+      <div class="ornament">❀</div>
+      <h3>Akad Nikah</h3>
+      <div class="gold-line"></div>
+      <p><b>Hari & Tanggal</b></p>
+      <p>Selasa, 09 Mei 2033</p>
+      <p><b>Waktu</b></p>
+      <p>Belum ditentukan</p>
+      <p><b>Tempat</b></p>
+      <p>Lokasi akan segera diumumkan</p>
+    </div>
+
+    <div class="event-card">
+      <div class="ornament">♡</div>
+      <h3>Resepsi</h3>
+      <div class="gold-line"></div>
+      <p><b>Hari & Tanggal</b></p>
+      <p>Selasa, 09 Mei 2033</p>
+      <p><b>Waktu</b></p>
+      <p>Belum ditentukan</p>
+      <p><b>Tempat</b></p>
+      <p>Lokasi akan segera diumumkan</p>
+    </div>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section>
+  <div class="container">
+    <p class="section-label">LOCATION</p>
+    <h2 class="section-title">Lokasi Acara</h2>
+
+    <p class="description">
+      Informasi lokasi acara akan diperbarui setelah tempat
+      pernikahan ditentukan.
+    </p>
+
+    <p style="margin-top:20px;font-size:30px">⌖</p>
+    <p style="font-size:12px;color:#9b7c84">
+      Alamat belum tersedia
+    </p>
+  </div>
+</section>
+
+<!-- CERITA -->
+<section class="pink-bg">
+  <div class="container">
+    <p class="section-label">OUR STORY</p>
+    <h2 class="section-title">Kisah Kami</h2>
+
+    <div class="story">
+      Setiap perjalanan memiliki cerita dan setiap pertemuan
+      membawa makna tersendiri. Hari istimewa ini menjadi
+      simbol harapan untuk memulai babak baru dalam kehidupan.
+
+      <br><br>
+
+      Semoga perjalanan yang akan datang selalu dipenuhi
+      cinta, kesabaran, kebahagiaan, dan keberkahan.
+    </div>
+  </div>
+</section>
+
+<!-- DOA -->
+<section>
+  <div class="container">
+    <p class="section-label">BLESSING</p>
+    <h2 class="section-title">Doa & Harapan</h2>
+
+    <p class="quote">
+      “Semoga cinta selalu tumbuh, hati selalu saling menjaga,
+      dan setiap langkah dipenuhi kebahagiaan.”
+    </p>
+    <div class="ornament">♡ ❀ ♡</div>
+  </div>
+</section>
+
+<!-- RSVP -->
+<section class="pink-bg">
+  <div class="container">
+    <p class="section-label">WEDDING WISHES</p>
+    <h2 class="section-title">Konfirmasi Kehadiran</h2>
+
+    <p class="description">
+      Kami akan sangat berbahagia apabila Anda dapat hadir
+      dan memberikan doa restu.
+    </p>
+
+    <a class="rsvp-btn"
+       href="https://wa.me/62"
+       target="_blank">
+       Konfirmasi via WhatsApp ♡
+    </a>
+
+    <p style="font-size:10px;margin-top:12px;color:#967780">
+      Ganti angka 62 pada tautan WhatsApp dengan nomor tujuan.
+    </p>
+  </div>
+</section>
+
+<!-- PENUTUP -->
+<footer>
+  <p>MERUPAKAN SUATU KEBAHAGIAAN BAGI KAMI</p>
+
+  <h2>Anisa & Marselino</h2>
+
+  <p>
+    Terima kasih atas doa dan restu yang diberikan.
+    <br>
+    Sampai bertemu di hari bahagia kami.
+  </p>
+
+  <div class="ornament">✧ ♡ ✧</div>
+
+  <p style="color:#a67c89">
+    Made with love · 09.05.2033
+  </p>
+</footer>
+
+<script>
+function openInvitation() {
+  document.getElementById('cover').classList.add('hide');
+  document.body.style.overflow = 'auto';
+}
+
+document.body.style.overflow = 'hidden';
+
+const weddingDate = new Date("2033-05-09T08:00:00").getTime();
+
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  if (distance <= 0) {
+    document.getElementById("days").textContent = "00";
+    document.getElementById("hours").textContent = "00";
+    document.getElementById("minutes").textContent = "00";
+    document.getElementById("seconds").textContent = "00";
+    return;
+  }
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((distance / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((distance / (1000 * 60)) % 60);
+  const seconds = Math.floor((distance / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = hours;
+  document.getElementById("minutes").textContent = minutes;
+  document.getElementById("seconds").textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
